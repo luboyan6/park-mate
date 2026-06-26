@@ -20,3 +20,4 @@ if st.button(label="", icon=":material/send:", key="submit_feedback_button", typ
             st.toast(dt.FEEDBACK_SUBMITTED_TOAST, icon=dt.FEEDBACK_STARS_ICON)
         except Exception as e:
             st.error(f"An error occurred while submitting your feedback: {e}")
+

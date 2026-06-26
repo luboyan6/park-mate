@@ -35,3 +35,4 @@ def test_service_with_app():
     assert at.chat_message[1].avatar == "assistant"
     assert at.chat_message[1].markdown[0].value == "This is a test response from the fake model."
     assert not at.exception
+

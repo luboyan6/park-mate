@@ -111,3 +111,4 @@ AllModelEnum: TypeAlias = (
     | MistralModelName
     | FakeModelName
 )
+

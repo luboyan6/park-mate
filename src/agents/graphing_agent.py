@@ -470,3 +470,4 @@ if __name__ == '__main__':
                 print(f"      Tool Calls: {msg.tool_calls}")
 
     asyncio.run(main_test()) # Comment out for production
+

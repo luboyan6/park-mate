@@ -51,3 +51,4 @@ def mock_httpx():
         with patch("httpx.stream", mock_stream):
             with patch("httpx.get", mock_get):
                 yield
+

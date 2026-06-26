@@ -258,3 +258,4 @@ class UserFeedbackRead(UserFeedbackCreate):
 
     class Config:
         from_attributes = True
+

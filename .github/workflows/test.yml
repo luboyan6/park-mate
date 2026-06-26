@@ -141,3 +141,4 @@ jobs:
         run: |
           docker stop service-container app-container || true
           docker rm service-container app-container || true
+

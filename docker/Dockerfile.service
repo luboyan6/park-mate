@@ -16,3 +16,4 @@ COPY media ./media
 COPY .variables ./.variables
 
 CMD ["python", "run_service.py"]
+

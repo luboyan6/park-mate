@@ -106,3 +106,4 @@ def reset_user_password(db: DatabaseManager, email: str) -> tuple[bool, str]:
     else:
         return True, "Email could not be sent. Your new password is: {password}".format(password=plain_password)
 
+

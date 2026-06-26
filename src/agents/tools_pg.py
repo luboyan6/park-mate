@@ -418,3 +418,4 @@ def execute_sql_func(sql_query: str) -> str:
 
 execute_sql: BaseTool = tool(execute_sql_func)
 execute_sql.name = "SQL_Executor"
+

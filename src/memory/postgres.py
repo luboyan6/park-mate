@@ -62,3 +62,4 @@ def get_postgres_saver() -> BaseCheckpointSaver:
         logger.error(f"Connection string used: {db_manager.get_connection_string() if db_manager else 'N/A'}")
         # Re-raise the exception so the application knows checkpointing setup failed.
         raise
+

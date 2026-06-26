@@ -16,3 +16,4 @@ COPY src/ .
 COPY media ./media
 
 CMD ["streamlit", "run", "streamlit-app.py"]
+

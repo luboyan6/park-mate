@@ -56,3 +56,4 @@ def test_create_ai_message_empty_dict_raises():
     """
     with pytest.raises(TypeError):
         _create_ai_message({})
+

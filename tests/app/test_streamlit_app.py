@@ -169,3 +169,4 @@ def test_app_new_chat_btn(mock_agent_client):
 
     assert at.session_state.thread_id != thread_id_a
     assert not at.exception
+

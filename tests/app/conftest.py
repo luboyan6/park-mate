@@ -24,3 +24,4 @@ def mock_agent_client(mock_env):
         mock_agent_client_instance = mock_agent_client.return_value
         mock_agent_client_instance.info = mock_info
         yield mock_agent_client_instance
+

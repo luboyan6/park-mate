@@ -11,3 +11,4 @@ coverage:
         informational: true
 comment:
   hide_project_coverage: false
+

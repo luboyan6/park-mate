@@ -889,3 +889,4 @@ class DatabaseManager:
             if 'vector' in col['type'].lower(): special_cols['embedding'].append(col['name'])
             elif 'tsvector' == col['type'].lower(): special_cols['tsvector'].append(col['name'])
         return special_cols
+

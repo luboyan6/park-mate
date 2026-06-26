@@ -29,3 +29,4 @@ except json.JSONDecodeError as e:
     raise Exception(f"FATAL: Error decoding display texts JSON file at '{display_texts_json_path}': {e}. The application cannot start.")
 except Exception as e:
     raise Exception(f"FATAL: An unexpected error occurred while loading display texts from '{display_texts_json_path}': {e}. The application cannot start.")
+

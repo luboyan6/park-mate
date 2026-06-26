@@ -62,3 +62,4 @@ def display_pdf(agent_client: AgentClient, document_name: str, annotations: Opti
             print(f"Error displaying PDF {document_name}: {e}")
     else:
         print(f"PDF content could not be retrieved for display: {document_name}")
+

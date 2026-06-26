@@ -15,3 +15,4 @@ class CustomData(BaseModel):
 
     def dispatch(self, writer: StreamWriter) -> None:
         writer(self.to_langchain())
+

@@ -72,3 +72,4 @@ class TaskDataStatus:
         else:
             state = "running"
         status.update(state=state)  # type: ignore[arg-type]
+

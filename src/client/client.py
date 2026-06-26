@@ -825,3 +825,4 @@ class AgentClient:
                 raise AgentClientError(f"Error submitting user feedback: {error_detail}")
             except Exception as e:
                 raise AgentClientError(f"An unexpected error occurred while submitting user feedback: {e}")
+

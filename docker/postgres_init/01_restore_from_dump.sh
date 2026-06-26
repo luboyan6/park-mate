@@ -23,3 +23,4 @@ else
   echo "Host SQL_DUMP_PATH was: $SQL_DUMP_PATH (for reference, check if this path is correct on the host and if the file exists there)."
 fi
 echo "PostgreSQL init script finished."
+

@@ -786,3 +786,4 @@ class RAGSystem:
             annotations.append(annotation)
         
         return annotations
+
