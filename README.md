@@ -1,163 +1,135 @@
-<p align="center">
-  <img src="media/polyrag.svg" alt="PolyRAG Logo" width="200"/>
-</p>
+# RAG-from-Scratch: A Modular Agentic RAG Framework
 
-**PolyRAG is a modular agentic RAG framework optimized for SLM (small language models) with small context windows**
+**RAG-from-Scratch is a modular, agent-based Retrieval-Augmented Generation framework designed for small language models (SLMs) with limited context windows.**
 
-<img src="media/schema-data.png" alt="PolyRAG Architecture" width="800"/>
-
-*Agents and tools are designed to pipe outputs directly, auto-correct imperfect inputs, and minimize main agent context load. Every feature is built for small, slow, or local LLMs.*
+The entire system is built around composable agents and tools that feed outputs directly into one another, automatically correct malformed inputs, and keep the main agent's context footprint to a minimum. Every component is optimized to run on small, slow, or locally hosted LLMs.
 
 ---
 
-> **Modular: Bring Your Own Data, Lexicon, and LLM**
+> **Bring Your Own Data, Vocabulary, and LLM**
 >
-> This repo uses MedRxiv publications as a demo, but you can connect PolyRAG to any database, lexicon, or document set—just adapt the system prompt and DB connection. Any LLM backend is supported. Indexing scripts are in [`scripts/`](scripts/). See "Customization" below.
+> This repository includes MedRxiv publications as a sample dataset, but you can connect the framework to any database, terminology set, or document collection — just adjust the system prompt and database connection. Any LLM backend is supported. Indexing utilities live in [`scripts/`](scripts/). See "Customization" below for details.
 
 ---
 
-## Agentic Architecture
+## Architecture Overview
 
+The framework follows an agentic design where specialized agents handle distinct responsibilities — database queries, document retrieval, natural-language-to-SQL translation, data visualization, and conversation management — all coordinated through a central orchestrator.
 
-<img src="media/demo_3.png" alt="PolyRAG Smart Actions" width="800"/>
+### Key Capabilities
 
-*Suggestion of actions at the creation of a new conversation*
-
----
-
-### Conversational Research Assistant
-<img src="media/demo_1.png" alt="PolyRAG Chat Interface" width="800"/>
-
-*Ask complex research questions and get precise, sourced answers. Accesses lexicon, finds paragraphs in documents*
+- **Research-Focused Conversational Agent** — Ask detailed research questions and receive precise, cited answers drawn from your document corpus and vocabulary.
+- **Context-Aware PDF Highlights** — View documents with automatically highlighted passages that are contextually relevant to your query.
+- **Natural Language Data Visualization** — Generate trend charts and publication graphs from plain-language requests via agent-tool chaining.
+- **End-to-End Agent Orchestration** — Observe how the system chains together SQL, RAG, and PDF tools to answer complex technical questions step by step.
 
 ---
 
-### Contextual PDF Highlighting
-<img src="media/demo_4.png" alt="PolyRAG PDF Highlighting" width="800"/>
+## Document Ingestion & Indexing
 
-*View PDFs with automatically highlighted, contextually relevant blocks—extracted.*
+- **Semi-Structured Extraction:**  
+  - Leverages NLM Ingestor and Apache Tika with automatic data-type detection and tree-structure preservation.
+  - Applies localization rules and regex-based patterns for extracting structured content segments.
+  - Outputs a structured representation with fields for type, parent, child, and positional metadata.
 
----
-
-### Data Visualization from Natural Language (Agent-Tool Chaining)
-<img src="media/demo_2.png" alt="PolyRAG Data Visualization" width="800"/>
-
-*Generate publication trend graphs and other visualizations from natural language requests, with results piped through the agent-tool chain.*
-
----
-
-### End-to-End Agent Orchestration
-<img src="media/example.png" alt="PolyRAG Agent Orchestration" width="800"/>
-
-*See how PolyRAG chains SQL, RAG, and PDF tools to answer technical questions—each step*
+- **Full-Text Search Indexing:**  
+  - Built on PostgreSQL TSVector (French) to deliver efficient, scalable full-text search with built-in tokenization and stemming.
+  - No embedding vectors required by default — keeping the system lightweight, scalable, and ready for on-premise model deployment.
+  - Delivers strong retrieval performance, particularly for domain-specific technical queries.
 
 ---
 
-## Document Extraction & Indexing
+## Feature Summary
 
-- **Semi-structured Extraction:**  
-  - Uses NLM Ingestor and Tika with data type detection and tree structure.
-  - Localization and regex rules for extracting structured parts.
-  - Produces a structure with type, parent, child, and position.
-
-- **Indexing:**  
-  - Uses PostgreSQL TSVector (French) for efficient, scalable full-text search with tokenization and stemming.
-  - No embeddings by default: lighter, scalable, and future-ready for on-premise models.
-  - Excellent performance for technical queries.
+- Agentic RAG pipeline with modular agents handling database queries and document lookup.
+- Interactive PDF viewer with intelligent contextual highlighting.
+- Natural-language-to-SQL and chart generation, coordinated through a central agent.
+- Conversation history tracking, user feedback collection, and content moderation.
+- Docker Compose and standalone Python deployment options.
 
 ---
 
-## Features Overview
+## Quick Start
 
-- Agentic RAG: Modular agents for database and document queries.
-- Interactive PDF viewer with contextual highlights.
-- Natural language to SQL and graphing, coordinated by agents.
-- Conversation history, feedback, and moderation.
-- Docker and Python support for easy deployment.
-
-
-## ⚡ Quick Start
-
-### Run with Python
+### Running with Python
 
 ```sh
-# Set required environment variables. Check in .env.example for values to put in .env
+# Configure environment variables (see .env.example for available options)
 
 # Install dependencies (uv recommended)
 pip install uv
 uv sync --frozen
 source .venv/bin/activate
 
-# Run the service
+# Start the backend service
 python src/run_service.py
 
-# In another terminal
+# In a separate terminal
 source .venv/bin/activate
 streamlit run src/streamlit-app.py
 ```
 
 ---
 
-## 🗄️ Database Setup
+## Database Setup
 
-To quickly get started with real data as shown in the screenshots, you can populate your PostgreSQL database using the following dump:
+To get started quickly with realistic sample data, you can restore the demo database dump:
 
 **[Download the demo database dump (Google Drive)](https://drive.google.com/file/d/1sN6-1vx18vGjRGosKPJtoLiocb_ulP56/view?usp=sharing)**
 
-This dump contains metadata and vectorized PDFs from medrxiv (first half of 2025), enabling you to reproduce the demo experience out of the box.
+This dump contains metadata and processed PDFs from medRxiv (first half of 2025), allowing you to reproduce the demo environment immediately.
 
-To restore the dump:
+Restore with:
 ```sh
-# Example command (adjust connection details as needed)
-pg_restore -d your_database_name -U your_postgres_user -h your_postgres_host -p your_postgres_port /path/to/downloaded/dump_file
+pg_restore -d your_database_name -U your_user -h your_host -p your_port /path/to/dump_file
 ```
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
-All configuration is handled via environment variables in your `.env` file. See `.env.example` for a full list. Key options include:
+All settings are managed through environment variables in a `.env` file (see `.env.example` for the complete list). Key options include:
 
-- `OPENAI_API_KEY`, `AZURE_OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`, `GROQ_API_KEY`: API keys for supported LLM providers.
+- `OPENAI_API_KEY`, `AZURE_OPENAI_API_KEY`, `DEEPSEEK_API_KEY`, `ANTHROPIC_API_KEY`, `GOOGLE_API_KEY`, `GROQ_API_KEY`: API credentials for supported LLM providers.
 - `USE_AWS_BEDROCK`: Enable Amazon Bedrock integration (`true`/`false`).
 - `AWS_KB_ID`: Amazon Bedrock Knowledge Base ID.
 - `DATABASE_URL`: PostgreSQL connection string.
-- `SCHEMA_APP_DATA`: Database schema for application data (default: `document_data`).
-- `LANGUAGE`: Language for text search queries (default: `english`).
-- `NLM_INGESTOR_API`: URL for the NLM Ingestor service.
-- `UPLOADED_PDF_PARSER`: Parser for uploaded PDFs (`pypdf`, `nlm-ingestor`, etc.).
-- `DISPLAY_TEXTS_JSON_PATH`: Path to display texts JSON.
+- `SCHEMA_APP_DATA`: Application data schema name (default: `document_data`).
+- `LANGUAGE`: Full-text search language (default: `english`).
+- `NLM_INGESTOR_API`: NLM Ingestor service endpoint.
+- `UPLOADED_PDF_PARSER`: PDF parsing backend (`pypdf`, `nlm-ingestor`, etc.).
+- `DISPLAY_TEXTS_JSON_PATH`: Path to the display texts JSON file.
 - `SYSTEM_PROMPT_PATH`: Path to the system prompt file.
-- `NO_AUTH`: Set to `True` to disable authentication (not recommended for production).
+- `NO_AUTH`: Disable authentication (set to `True` for local development only).
 
-Copy `.env.example` to `.env` and fill in the required values for your setup.
+Copy `.env.example` to `.env` and populate the values for your environment.
 
 ---
 
-## 🛠️ Customization: Connect Your Own Data, Lexicon, and LLM
+## Customization: Connect Your Own Data, Vocabulary, and LLM
 
-PolyRAG is designed to be easily adapted to your own use case—across any domain, database, or document set. The MedRxiv setup provided here is just a showcase.
+The framework is designed to be easily adapted to your specific use case — across any domain, database, or document set. The included MedRxiv configuration is simply a demonstration.
 
-**To use PolyRAG with your own data:**
+**To use it with your own data:**
 
 1. **Database Connection:**  
-   - Edit the `DATABASE_URL` in your `.env` file to point to your own PostgreSQL (or compatible) database.
-   - Adjust schema/table names as needed in your configuration.
+   - Update the `DATABASE_URL` in your `.env` file to target your own PostgreSQL (or compatible) database.
+   - Adjust schema and table names in the configuration as needed.
 
 2. **System Prompt:**  
-   - Adapt the system prompt file (see the `SYSTEM_PROMPT_PATH` variable in your `.env`) to fit your domain, lexicon, and user instructions.
+   - Customize the system prompt file (referenced by `SYSTEM_PROMPT_PATH` in `.env`) to reflect your domain, vocabulary, and user instructions.
 
-3. **Indexing Your Data:**  
-   - Use the scripts in the [`scripts/`](scripts/) directory to index your own documents:
-     - `index-folder-script.py`: Index documents from a local folder.
-     - `index-urls-script.py`: Index documents from a list of URLs.
-     - `scrape_arxiv.py`, `scrape_medrxiv.py`: Example scrapers for scientific sources.
-   - You can create your own scripts following these templates for other data sources.
+3. **Document Indexing:**  
+   - Use the scripts in [`scripts/`](scripts/) to index your documents:
+     - `index-folder-script.py` — Index files from a local directory.
+     - `index-urls-script.py` — Index documents from a list of URLs.
+     - `scrape_arxiv.py`, `scrape_medrxiv.py` — Example scrapers for academic sources.
+   - You can write custom indexing scripts following these templates for other data sources.
 
 4. **LLM Backend:**  
-   - PolyRAG is backend-agnostic. Set the appropriate API key(s) in your `.env` to use OpenAI, Mistral, DeepSeek, Anthropic, Google, Groq, or your own local LLM.
+   - The framework is backend-agnostic. Set the relevant API key(s) in `.env` to use OpenAI, Mistral, DeepSeek, Anthropic, Google, Groq, or a local LLM.
 
 5. **Display Texts & Instructions:**  
-   - Customize user-facing texts and instructions by editing the files referenced in your `.env` (e.g., `DISPLAY_TEXTS_JSON_PATH`, `instructions.md`).
+   - Tailor user-facing messages and guidance by editing the files referenced in `.env` (e.g., `DISPLAY_TEXTS_JSON_PATH`, `instructions.md`).
 
-**For more advanced customization, see the code in the `src/` directory and adapt agents, tools, or workflows as needed.**
+**For deeper customization, explore the `src/` directory and adapt agents, tools, or workflows as needed.**
